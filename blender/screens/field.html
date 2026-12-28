@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf8><style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=block');
+*{margin:0;box-sizing:border-box}body{font-family:Archivo;height:100vh;padding:19vw 7vw 0;background:#f6f3fb;color:#1b1630;font-size:4.2vw;overflow:hidden}
+body[data-s="1"]{background:#5a35e0;color:#fff}
+h1{font-size:11.5vw;line-height:.95;font-stretch:118%;font-weight:700;letter-spacing:-.03em;margin:0 0 6vw}
+.i{position:absolute;top:3.4vw;left:35%;width:30%;height:8vw;background:#000;border-radius:9vw}
+.r{background:#fff;border-radius:5vw;padding:5vw;margin-bottom:3.4vw;display:flex;gap:4vw;align-items:center}.r b{display:block;font-size:4.6vw;margin-bottom:.8vw}.r span{opacity:.6;font-size:3.7vw}.th{width:15vw;height:15vw;border-radius:3.4vw;flex:none}
+.w{display:flex;align-items:center;gap:1.35vw;height:52vw;margin:10vw 0}.w i{flex:1;background:#fff;border-radius:2vw}
+.t{font-size:5.6vw;line-height:1.35;font-weight:500}.t s{text-decoration:none;opacity:.45}.rec{position:absolute;bottom:12vw;left:50%;width:23vw;height:23vw;margin-left:-11.5vw;border-radius:50%;background:#fff;box-shadow:0 0 0 3vw #ffffff33}.rec:after{content:"";position:absolute;inset:7.4vw;background:#ff3d7f;border-radius:2vw}
+.ck{display:flex;gap:4vw;padding:4.6vw 0;border-bottom:1px solid #1b163018;align-items:center;font-size:4.7vw}.ck i{width:7vw;height:7vw;border-radius:2.2vw;border:.7vw solid #1b163040;flex:none}.ck.d i{background:#5a35e0;border-color:#5a35e0}.ck.d{opacity:.55}
+.map{height:52vw;border-radius:6vw;margin-bottom:5vw;background:linear-gradient(135deg,#ffb48a,#ff6a7a 45%,#7a4dff);position:relative;overflow:hidden}.map:after{content:"North stair";position:absolute;left:5vw;bottom:5vw;color:#fff;font-weight:700;font-size:7vw;font-stretch:115%}.map:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff0 0 7vw,#ffffff2e 7vw 7.8vw)}
+.btn{position:absolute;left:7vw;right:7vw;bottom:10vw;background:#1b1630;color:#fff;border-radius:5vw;padding:5.4vw;text-align:center;font-weight:600;font-size:4.8vw}
+</style><body><div class=i></div><div id=a></div><script>
+const s=new URLSearchParams(location.search).get('s')||'0';document.body.dataset.s=s;
+const R=(c,b,t)=>`<div class=r><div class=th style="background:${c}"></div><div><b>${b}</b><span>${t}</span></div></div>`;
+a.innerHTML=s==0?`<h1>Today on site</h1>`+R('linear-gradient(135deg,#ffb48a,#ff5f7a)','North stair','3 notes, 1 open')+R('linear-gradient(135deg,#7a4dff,#c9b3ff)','Roof, level 9','Walked at 08:40')+R('linear-gradient(135deg,#2b6a70,#8fe0d0)','Plant room','Photos added')+R('linear-gradient(135deg,#ffd27a,#ff8a3d)','Lobby glazing','Waiting on parts')+R('linear-gradient(135deg,#1b1630,#5a35e0)','Lift shaft','Signed off'):
+s==1?`<h1>Just say what you see.</h1><div class=w>${Array.from({length:30},(_,i)=>`<i style="height:${8+84*Math.abs(Math.sin(i*.9)*Math.cos(i*.31+.4))}%;opacity:${i>21?.35:1}"></i>`).join('')}</div><div class=t>The handrail on the north stair is loose at the second landing, <s>and two of the bolts</s></div><div class=rec></div>`:
+`<div class=map></div>`+[['Loose handrail, landing 2',0],['Replace two anchor bolts',0],['Photo of the bracket',1],['Tell the contractor',1],['Close off the stair',1]].map(([t,d])=>`<div class="ck ${d?'d':''}"><i></i>${t}</div>`).join('')+`<div class=btn>Send the report</div>`
+</script>
