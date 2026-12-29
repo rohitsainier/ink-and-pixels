@@ -10,6 +10,7 @@ import { site } from "@/content/site";
 import { brief } from "@/content/studio";
 import { contactSchema, type ContactInput } from "@/lib/contact";
 import { useFrameLoop, useInView, useReducedMotion } from "@/lib/hooks";
+import { serverless } from "@/lib/asset";
 
 type Data = Required<ContactInput>;
 const empty: Data = { kind: "", services: [], budget: "", timeline: "", name: "", email: "", company: "", message: "" };
@@ -20,6 +21,12 @@ const steps: { q: string; fields: (keyof Data)[] }[] = [
   { q: "What is your timeline?", fields: ["timeline"] },
   { q: "How can we contact you?", fields: ["name", "email", "company", "message"] },
 ];
+
+/** Without a server the brief opens as a ready-to-send email in the visitor's own mail app. */
+function draft(d: Data) {
+  const lines = [`Project: ${d.kind}`, `Services: ${d.services.join(", ")}`, `Budget: ${d.budget}`, `Timeline: ${d.timeline}`, "", `Name: ${d.name}`, `Email: ${d.email}`, ...(d.company ? [`Company: ${d.company}`] : []), ...(d.message ? ["", d.message] : [])];
+  return `mailto:${site.email}?subject=${encodeURIComponent(`Project brief from ${d.name}`)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+}
 
 /** Every answer raises the level. A finished brief fills the room. */
 export function Contact() {
@@ -53,6 +60,7 @@ export function Contact() {
     e.preventDefault();
     if (status === "sending" || !check(step)) return;
     if (step < last) return go(step + 1);
+    if (serverless) { location.href = draft(data); moved.current = true; setStatus("done"); return; }
     setStatus("sending"); setFailure("");
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, website: trap.current?.value ?? "", elapsed: Date.now() - started.current }) });
@@ -89,9 +97,11 @@ export function Contact() {
             {status === "done" ? (
               <motion.div initial={calm ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }} className="flex min-h-[28rem] flex-col items-start justify-center" role="status">
                 <Image src="/media/drop.png" alt="" width={560} height={720} className="h-32 w-auto" />
-                <h3 ref={heading} tabIndex={-1} className="t-title mt-7 outline-none">We have it, {data.name.split(" ")[0]}.</h3>
-                <p className="mt-3 max-w-[36ch] text-paper/85">Your brief is with the studio. We will read it properly and reply to {data.email}.</p>
-                <Button kind="ghost" className="mt-8" onClick={reset}>Send another idea</Button>
+                <h3 ref={heading} tabIndex={-1} className="t-title mt-7 outline-none">{serverless ? "One last press." : `We have it, ${data.name.split(" ")[0]}.`}</h3>
+                {serverless
+                  ? <p className="mt-3 max-w-[38ch] text-paper/85">Your brief is written up in your email app. Press send there and it reaches us. Nothing opened? <a className="link" href={draft(data)}>Open it again</a> or write to <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+                  : <p className="mt-3 max-w-[36ch] text-paper/85">Your brief is with the studio. We will read it properly and reply to {data.email}.</p>}
+                <Button kind="ghost" className="mt-8" onClick={reset}>{serverless ? "Start another idea" : "Send another idea"}</Button>
               </motion.div>
             ) : (
               <form ref={form} onSubmit={submit} noValidate className="flex min-h-[28rem] flex-col">
@@ -123,7 +133,7 @@ export function Contact() {
                 {failure && <p role="alert" className="mt-5 rounded-2xl bg-void/70 px-4 py-3">{failure} You can also write to <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
                 <div className="mt-8 flex items-center justify-between gap-4">
                   <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="flex min-h-11 items-center gap-2 pr-4 font-medium transition-opacity disabled:pointer-events-none disabled:opacity-0"><ArrowLeft className="size-5" />Back</button>
-                  <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : step === last ? "Send the brief" : "Continue"}</Button>
+                  <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : step === last ? (serverless ? "Write the email" : "Send the brief") : "Continue"}</Button>
                 </div>
               </form>
             )}

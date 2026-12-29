@@ -44,7 +44,7 @@ by hand, so change them here when they change in the store.
 
 ## Contact form
 
-The browser posts to `app/api/contact/route.ts`, which checks the origin, limits each visitor to
+The browser posts to `app/api/contact/route.server.ts`, which checks the origin, limits each visitor to
 five messages in ten minutes, validates every field, drops bots quietly, and passes the brief on.
 
 Copy `.env.example` to `.env.local` and fill in Resend (email), a webhook, or both.
@@ -53,6 +53,22 @@ email address. In development, inquiries are saved to `.data/inquiries.jsonl`.
 
 The rate limiter lives in memory, which suits one server. On a platform with many instances,
 put a shared store behind `lib/rate-limit.ts`.
+
+## Publishing
+
+The live copy is on GitHub Pages: https://rohitsainier.github.io/ink-and-pixels/
+
+```bash
+npm run publish:pages
+```
+
+That builds the site as plain files and replaces the `gh-pages` branch. It takes about a minute to
+appear. Pushing to `main` alone does not change the live site.
+
+GitHub Pages has no server, so in that build **the contact form opens the finished brief as an email
+in the visitor's own mail app** and they press send. Files named `*.server.ts` are left out, and
+images are resized ahead of time by `scripts/pages.mjs`. For a form that sends by itself, host the
+normal build (`npm run build && npm start`, or Vercel) and set `NEXT_PUBLIC_SITE_URL`.
 
 ## Footage
 

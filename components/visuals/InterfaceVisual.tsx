@@ -1,6 +1,7 @@
 "use client";
 import { useRef, type PointerEvent } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { asset } from "@/lib/asset";
 
 const rows = [["Ava's kitchen", "Edit", "#ff3d9a", 82], ["Harbour film", "Grade", "#8b5cff", 56], ["Launch reel", "Sound", "#ffb347", 34]] as const;
 
@@ -50,7 +51,7 @@ export function InterfaceVisual({ active }: { active: boolean }) {
         </div>
         <div className="iv absolute -bottom-[7%] right-[4%] h-[64%] aspect-[9/19] overflow-hidden rounded-[2.4cqw] border-[.5cqw] border-[#1b1630] bg-[#5a35e0] p-[1.3cqw] text-white shadow-[0_3cqw_6cqw_-1cqw_rgb(20_10_60/.8)]">
           <b className="mt-[1.5cqw] block text-[2.1cqw] leading-[1.02] [font-stretch:118%]">Cut three is ready.</b>
-          <div className="mt-[1.1cqw] aspect-square rounded-[1cqw] bg-cover bg-center" style={{ backgroundImage: "url(/media/soft.jpg)" }} />
+          <div className="mt-[1.1cqw] aspect-square rounded-[1cqw] bg-cover bg-center" style={{ backgroundImage: `url(${asset("/media/soft.jpg")})` }} />
           <span className="mt-[1.1cqw] block rounded-full bg-white py-[.6cqw] text-center font-semibold text-[#1b1630]">Approve</span>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { Words } from "@/components/motion/Reveal";
 import { IDEA, outputs } from "@/components/visuals/outputs";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useInView, useReducedMotion } from "@/lib/hooks";
+import { asset } from "@/lib/asset";
 
 const stops = ["Idea", ...outputs.map((o) => o.label), "All of it"];
 const LAST = stops.length - 1;
@@ -80,7 +81,7 @@ function Scroll() {
     const all = root.current!.querySelectorAll<HTMLVideoElement>("video[data-film]");
     all.forEach((v) => {
       const on = seen && [...v.closest<HTMLElement>("[data-stop]")!.dataset.stop!.split(",")].map(Number).includes(stop);
-      if (on) { if (!v.src) v.src = "/media/lamp.mp4"; v.play().catch(() => {}); } else v.pause();
+      if (on) { if (!v.src) v.src = asset("/media/lamp.mp4"); v.play().catch(() => {}); } else v.pause();
     });
   }, [stop, seen]);
 

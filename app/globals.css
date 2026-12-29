@@ -42,7 +42,7 @@
 }
 
 /* Film grain: one small tile, never animated. */
-.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: url(/grain.png); background-size: 160px; opacity: 0.07; mix-blend-mode: overlay; }
+.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: url("../public/grain.png"); background-size: 160px; opacity: 0.07; mix-blend-mode: overlay; }
 /* One grain per physical pixel, so it reads as film and not as speckle. */
 @media (min-resolution: 1.5dppx) { .grain { background-size: 80px; } }
 

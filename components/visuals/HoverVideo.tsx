@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useFinePointer, useInView, useReducedMotion } from "@/lib/hooks";
+import { asset } from "@/lib/asset";
 
 /**
  * A still that becomes a muted film. Fine pointers: while `hot`.
@@ -17,7 +18,7 @@ export function HoverVideo({ still, clip, alt, hot, sizes, className = "" }: { s
     const v = video.current;
     if (!v) return;
     if (play) {
-      if (!v.src) v.src = clip;
+      if (!v.src) v.src = asset(clip);
       v.play().then(() => { v.style.opacity = "1"; }, () => {});
     } else { v.style.opacity = "0"; v.pause(); }
   }, [play, clip]);

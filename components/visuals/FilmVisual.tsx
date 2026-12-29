@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { asset } from "@/lib/asset";
 
 const clips = [
   { m: "city", w: 30, x: 0, from: [-6, 0] }, { m: "nocturne", w: 22, x: 30, from: [5, 9] },
@@ -47,12 +48,12 @@ export function FilmVisual({ active }: { active: boolean }) {
       <div className="relative h-[30%] shrink-0">
         <div className="absolute inset-x-0 top-0 h-[62%]">
           {clips.map((c) => (
-            <div key={c.m} className="fv-clip absolute inset-y-0 overflow-hidden rounded-md" style={{ left: `${c.x}%`, width: `calc(${c.w}% - 3px)`, background: `url(/media/${c.m}-clay.jpg) center / auto 130%` }}>
+            <div key={c.m} className="fv-clip absolute inset-y-0 overflow-hidden rounded-md" style={{ left: `${c.x}%`, width: `calc(${c.w}% - 3px)`, background: `url(${asset(`/media/${c.m}-clay.jpg`)}) center / auto 130%` }}>
               <span className="absolute inset-0 bg-magenta/25 mix-blend-multiply" />
             </div>
           ))}
           <div className="fv-lit absolute inset-0" style={{ clipPath: "inset(0 100% 0 0)" }}>
-            {clips.map((c) => <div key={c.m} className="absolute inset-y-0 rounded-md" style={{ left: `${c.x}%`, width: `calc(${c.w}% - 3px)`, background: `url(/media/${c.m}.jpg) center / auto 130%` }} />)}
+            {clips.map((c) => <div key={c.m} className="absolute inset-y-0 rounded-md" style={{ left: `${c.x}%`, width: `calc(${c.w}% - 3px)`, background: `url(${asset(`/media/${c.m}.jpg`)}) center / auto 130%` }} />)}
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 flex h-[32%] items-center gap-px overflow-hidden rounded-md bg-magenta/15 px-1">

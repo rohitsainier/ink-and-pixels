@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 
 const PROMPT = "a perfume bottle on black water, one light passing slowly";
 const tiles = [
@@ -64,7 +65,7 @@ export function PromptVisual({ active }: { active: boolean }) {
       };
       id = requestAnimationFrame(loop);
     };
-    img.src = "/media/nocturne.jpg";
+    img.src = asset("/media/nocturne.jpg");
     return () => { dead = true; cancelAnimationFrame(id); };
   }, [active]);
 

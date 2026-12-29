@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "@/lib/hooks";
+import { asset } from "@/lib/asset";
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -13,7 +14,7 @@ export function Player({ slug, alt, title, length }: { slug: string; alt: string
   const [choice, setChoice] = useState<boolean | null>(null), [live, setLive] = useState(false), [loud, setLoud] = useState(false), [t, setT] = useState(0);
   const want = seen && (choice ?? !calm);
 
-  const start = () => { const el = v.current; if (!el) return; if (!el.src) el.src = `/media/work/${slug}.mp4`; el.play().catch(() => {}); };
+  const start = () => { const el = v.current; if (!el) return; if (!el.src) el.src = asset(`/media/work/${slug}.mp4`); el.play().catch(() => {}); };
   useEffect(() => { if (want) start(); else v.current?.pause(); }, [want, slug]);
 
   const sound = () => {
@@ -33,7 +34,7 @@ export function Player({ slug, alt, title, length }: { slug: string; alt: string
         <button type="button" onClick={() => setChoice(!(choice ?? !calm))} aria-label={want ? "Pause film" : "Play film"} className="grid size-12 shrink-0 place-items-center rounded-full bg-void/70">
           {want ? <Pause className="size-5" fill="currentColor" /> : <Play className="size-5 translate-x-px" fill="currentColor" />}
         </button>
-        <input type="range" min={0} max={length} step={0.1} value={Math.min(t, length)} aria-label="Position in film" aria-valuetext={`${clock(t)} of ${clock(length)}`} onChange={(e) => { const el = v.current; if (!el) return; if (!el.src) el.src = `/media/work/${slug}.mp4`; el.currentTime = +e.target.value; setT(+e.target.value); setLive(true); }} className="film-range min-w-0 flex-1" style={{ "--p": `${(Math.min(t, length) / length) * 100}%` } as never} />
+        <input type="range" min={0} max={length} step={0.1} value={Math.min(t, length)} aria-label="Position in film" aria-valuetext={`${clock(t)} of ${clock(length)}`} onChange={(e) => { const el = v.current; if (!el) return; if (!el.src) el.src = asset(`/media/work/${slug}.mp4`); el.currentTime = +e.target.value; setT(+e.target.value); setLive(true); }} className="film-range min-w-0 flex-1" style={{ "--p": `${(Math.min(t, length) / length) * 100}%` } as never} />
         <button type="button" onClick={sound} aria-pressed={loud} aria-label="Sound" className="flex h-12 shrink-0 items-center gap-2 rounded-full bg-paper px-4 font-semibold text-void">
           {loud ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}{loud ? "On" : "Sound"}
         </button>

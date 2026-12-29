@@ -4,6 +4,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import { scrollToId } from "@/lib/scroll";
 
+/** "/work/vista/?a#b" and "/work/vista" are the same page. */
+const clean = (href: string) => href.replace(/[?#].*$/, "").replace(/\/+$/, "") || "/";
+
 type Go = (href: string, x: number, y: number) => void;
 const Ctx = createContext<Go>(() => {});
 
@@ -14,13 +17,15 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const from = useRef(path);
   const point = useRef("50% 50%");
+  const here = useRef(path);
+  useEffect(() => { here.current = path; }, [path]);
 
   const go = useCallback<Go>((href, x, y) => {
     const el = veil.current;
-    const same = new URL(href, location.href).pathname === location.pathname;
+    const same = clean(href) === clean(here.current);
     if (!el || same || matchMedia("(prefers-reduced-motion: reduce)").matches) { router.push(href); return; }
     point.current = `${x}px ${y}px`;
-    from.current = location.pathname;
+    from.current = here.current;
     setBusy(true);
     const a = el.animate([{ clipPath: `circle(0% at ${point.current})` }, { clipPath: `circle(150% at ${point.current})` }], { duration: 620, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
     let pushed = false;
@@ -58,9 +63,9 @@ export function TLink({ href, onClick, ...p }: Omit<ComponentProps<typeof Link>,
   const click = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    const [to, hash] = href.split("#");
-    if ((to || "/") === path && path === "/") { if (scrollToId(hash || "home")) e.preventDefault(); return; }
-    if (to === path) return;
+    const hash = href.split("#")[1];
+    if (clean(href) === clean(path) && path === "/") { if (scrollToId(hash || "home")) e.preventDefault(); return; }
+    if (clean(href) === clean(path)) return;
     e.preventDefault();
     const r = e.currentTarget.getBoundingClientRect();
     go(href, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);

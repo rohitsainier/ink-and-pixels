@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
-const config: NextConfig = {
-  poweredByHeader: false,
+const shared: NextConfig = { poweredByHeader: false };
+
+/** Normal hosting: a Node server with the contact API, resized images and security headers. */
+const server: NextConfig = {
+  ...shared,
+  // Files named *.server.ts need a server and are left out of the static build.
+  pageExtensions: ["server.ts", "tsx", "ts"],
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [
@@ -18,4 +23,17 @@ const config: NextConfig = {
     ];
   },
 };
-export default config;
+
+/** GitHub Pages: plain files only. Built by `npm run build:pages`. */
+const pages: NextConfig = {
+  ...shared,
+  output: "export",
+  distDir: ".next-pages",
+  typescript: { tsconfigPath: "tsconfig.pages.json" }, // keeps it apart from a running dev server
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
+  pageExtensions: ["tsx", "ts"],
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts", deviceSizes: [640, 960, 1440, 1920], imageSizes: [320] },
+};
+
+export default process.env.NEXT_PUBLIC_SERVERLESS === "1" ? pages : server;
