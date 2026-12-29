@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/ink-and-pixels/_next/static/chunks/3kd0gwfm-w7nu.js"
+4:"/ink-and-pixels/_next/static/chunks/42g1ynm86oc06.js"
+5:"/ink-and-pixels/_next/static/chunks/2fna5qwmcao0v.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+c:"/ink-and-pixels/_next/static/chunks/0zaevtyiwrrea.js"
+d:I[5500,["$3","$4","$5","$c"],"Image"]
+e:I[76525,["$3","$4","$5","$c"],"ButtonLink"]
+f:I[97367,["$3","$4","$5"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3","$4","$5"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4","$5"],"$15"]
+17:I[27201,["$3","$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"relative grid min-h-svh items-end overflow-clip bg-violet pb-24 pt-32","children":[["$","$Ld",null,{"src":"/media/drop.png","alt":"","width":560,"height":720,"className":"absolute right-[6vw] top-[12svh] h-[64svh] w-auto rotate-[24deg] max-md:h-[44svh]"}],["$","div",null,{"className":"wrap relative","children":[["$","h1",null,{"className":"t-mega max-w-[10ch]","children":"This one never got made."}],["$","p",null,{"className":"t-lead mt-6 max-w-[34ch]","children":"The page you were looking for is not here. The work is."}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":[["$","$Le",null,{"href":"/#work","children":"See the work"}],["$","$Le",null,{"href":"/","kind":"ghost","children":"Go home"}]]}]]}]]}],[["$","script","script-0",{"src":"/ink-and-pixels/_next/static/chunks/0zaevtyiwrrea.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$a"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#08090d"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | Ink & Pixels"}],["$","meta","1",{"name":"description","content":"A creative technology studio. We make films, AI-generated content, custom software and intelligent automation that move brands forward."}],["$","meta","2",{"name":"application-name","content":"Ink & Pixels"}],["$","link","3",{"rel":"canonical","href":"https://rohitsainier.github.io/ink-and-pixels/"}],["$","meta","4",{"property":"og:title","content":"Ink & Pixels. Film, software and AI, made by one studio"}],["$","meta","5",{"property":"og:description","content":"A creative technology studio. We make films, AI-generated content, custom software and intelligent automation that move brands forward."}],["$","meta","6",{"property":"og:url","content":"https://rohitsainier.github.io/ink-and-pixels/"}],["$","meta","7",{"property":"og:site_name","content":"Ink & Pixels"}],["$","meta","8",{"property":"og:image","content":"https://rohitsainier.github.io/ink-and-pixels/og.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Ink & Pixels: Imagination has no limits. Neither do we."}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Ink & Pixels. Film, software and AI, made by one studio"}],["$","meta","15",{"name":"twitter:description","content":"A creative technology studio. We make films, AI-generated content, custom software and intelligent automation that move brands forward."}],["$","meta","16",{"name":"twitter:image","content":"https://rohitsainier.github.io/ink-and-pixels/og.jpg"}],["$","link","17",{"rel":"icon","href":"/ink-and-pixels/icon.svg?icon.1rtuiwlwvikta.svg","sizes":"any","type":"image/svg+xml"}],["$","$L17","18",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$a"}},"u":"$@19","b":"izoULaitlTUSDOr-KbWzz"}
+11:null
+19:true
+a:300
+a:C
+8:"$undefined"
+18:"$undefined"
+12:"$undefined"
